@@ -1,82 +1,21 @@
 # MUI Map Builder for Windows
 
-Windows version of MUI Map Builder.
+Windows source and build scripts live in this folder.
 
-This version uses only the Python standard library. It can download/merge MUI map tiles and create a raw MBR + FAT32 `.img` file for balenaEtcher.
+For the full Windows guide, see:
 
-## Features
+```text
+../docs/windows.md
+```
 
-- Geoapify tile download
-- Custom XYZ tile download, using `{z}`, `{x}`, `{y}`
-- Local tile folder import
-- Local-only image building
-- Drag-to-select map area UI
-- Optional Meshtastic official zoom 1-6 base map
-- MUI-compatible tile layout:
+Quick start:
+
+1. Install Python 3.11 or newer.
+2. Double-click `run_windows_app.bat` to run from source.
+3. Double-click `build_windows_exe.bat` on Windows to build `dist/MUI Map Builder.exe`.
+
+The Windows app writes MUI-compatible raw `.img` files with:
 
 ```text
 /maps/openstreetmap/z/x/y.png
 ```
-
-- Raw `.img` writer:
-  - MBR partition table
-  - FAT32
-  - partition starts at sector 2048
-  - compatible with balenaEtcher-style SD card writing
-
-## Run from source
-
-1. Install Python 3.11 or newer:
-   <https://www.python.org/downloads/windows/>
-2. Double-click:
-
-```text
-run_windows_app.bat
-```
-
-## Build an EXE
-
-On a Windows computer, double-click:
-
-```text
-build_windows_exe.bat
-```
-
-The output will be:
-
-```text
-dist\MUI Map Builder.exe
-```
-
-Note: the `.exe` must be built on Windows. PyInstaller does not reliably cross-build Windows executables from macOS.
-
-## Recommended workflow
-
-1. Choose an area:
-   - drag the map under the blue selection box, or
-   - enter north/south/east/west manually, or
-   - enter center latitude/longitude + radius km and click `Apply`.
-2. Choose zoom range.
-3. Choose map source:
-   - `Geoapify`
-   - `Custom XYZ`
-   - `Local tiles only`
-4. Pick output `.img`.
-5. Click `Build IMG`.
-6. Flash the generated `.img` with balenaEtcher.
-
-## Notes for Meshtastic MUI
-
-Meshtastic MUI detects map styles under:
-
-```text
-/maps/<style>/z/x/y.png
-```
-
-This app writes the style as:
-
-```text
-/maps/openstreetmap
-```
-
-On the device, long-press the Map button if you need to choose the `openstreetmap` style.
